@@ -1,0 +1,14 @@
+# Normalize line endings so Mac/Windows teammates don't create noisy diffs
+* text=auto
+
+# AnyLogic model files are XML; keep LF and treat as text
+*.alp text eol=lf
+*.alpx text eol=lf
+
+# Binary / large files go through Git LFS (requires `git lfs install` once per machine)
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.xls  filter=lfs diff=lfs merge=lfs -text
+*.db   filter=lfs diff=lfs merge=lfs -text
+*.jar  filter=lfs diff=lfs merge=lfs -text
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
