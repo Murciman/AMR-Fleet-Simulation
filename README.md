@@ -5,7 +5,6 @@ AnyLogic simulation model.
 ## Setup
 
 - **AnyLogic version:** _TODO: fill in (everyone must use the same version; older versions may not open files saved by newer ones)_
-- Install [Git LFS](https://git-lfs.com) once per machine: `git lfs install`
 - Clone, then open the `.alp` file in AnyLogic.
 
 ## Team workflow

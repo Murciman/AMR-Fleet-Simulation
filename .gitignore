@@ -35,3 +35,4 @@ desktop.ini
 # --- Secrets (never commit) ---
 .env
 *.pem
+*.autosave
