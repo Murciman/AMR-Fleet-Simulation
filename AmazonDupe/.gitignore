@@ -1,0 +1,37 @@
+# --- AnyLogic generated / local output ---
+# Compiled classes and per-experiment output
+out/
+bin/
+target/
+
+# Exported standalone apps / Java applications / web exports
+export/
+exported/
+*_export/
+*.exe
+
+# Simulation logs and temporary output
+*.log
+*.tmp
+*.bak
+*.alp~
+*.alpx~
+
+# Model snapshots / saved states
+*.snapshot
+*.ser
+
+# Excel lock/temp files
+~$*
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# --- Secrets (never commit) ---
+.env
+*.pem
