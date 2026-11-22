@@ -18,6 +18,19 @@
 		<ActiveObjectClass>
 			<Id>1794514443873</Id>
 			<Name><![CDATA[Main]]></Name>
+			<StartupCode><![CDATA[for (int sku = 0; sku < 50; sku++) {
+    int rack = sku / 5;
+    int bay = sku % 5;
+
+    var cell = storage.getCell(rack, bay, 0, 0);
+    skuCells.add(cell);
+
+    productUnit unit = add_productUnits();
+    unit.skuId = sku;
+    cell.store(unit);
+
+    traceln("SKU " + sku + " -> rack " + rack + ", bay " + bay);
+}]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1794514443876</Id>
@@ -132,6 +145,36 @@
 						<Type><![CDATA[java.util.HashSet<Agent>]]></Type>        
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[new java.util.HashSet<Agent>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1795382085135</Id>
+					<Name><![CDATA[skuCells]]></Name>
+					<X>60</X><Y>490</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[java.util.ArrayList<com.anylogic.engine.markup.StorageCell>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new java.util.ArrayList<>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1795382114919</Id>
+					<Name><![CDATA[pendingOrders]]></Name>
+					<X>170</X><Y>500</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int[]]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new int[50]]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -301,16 +344,86 @@
 						</RecurrenceCode>
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
-					<Action><![CDATA[traceln("order event fired at " + time());
+					<Action><![CDATA[int orderedSku = (int) pickSku();
+pendingOrders[orderedSku]++;
 
-Agent p = storageSystem.getRandomAccessibleAgent();   // a stored, reachable item (null if none)
-if (p != null && !requestedParts.contains(p)) {
-    requestedParts.add(p);            // remember it so it isn't ordered twice
-    enter.take(p);                    // hand it to the Enter block -> retrieve
-    traceln("ordered " + p);
+for (int sku = 0; sku < pendingOrders.length; sku++) {
+    if (pendingOrders[sku] == 0) continue;
+
+    var cell = skuCells.get(sku);
+    if (!cell.isAvailableToRetrieve()) continue;
+
+    Agent unit = cell.getAgent();
+    if (requestedParts.add(unit)) {
+        pendingOrders[sku]--;
+        enter.take(unit);
+    }
 }]]></Action>
 				</Event>
 			</Events>
+			<CustomDistributions>
+				<CustomDistribution>
+					<Id>1795381030376</Id>
+					<Name><![CDATA[pickSku]]></Name>
+					<X>320</X><Y>660</Y>
+					<Label><X>15</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Type>DISCRETE</Type>
+					<DefinitionType>FREQUENCY_TABLE</DefinitionType>
+					<IntegerValues>false</IntegerValues>
+					<Static>false</Static>
+					<LoadFromDatabase><![CDATA[true]]></LoadFromDatabase>
+					<RangesQuery>
+					<Id>1795381030371</Id>
+					<TableReference>
+					</TableReference>
+						<StartColumnReference>
+						</StartColumnReference>
+						<EndColumnReference>
+						</EndColumnReference>
+						<WeightColumnReference>
+						</WeightColumnReference>
+					</RangesQuery>
+					<FrequencyQuery>
+					<Id>1795381030372</Id>
+					<TableReference>
+						<PackageName><![CDATA[model]]></PackageName>
+						<ClassName><![CDATA[sheet1]]></ClassName>
+					</TableReference>
+						<ValueColumnReference>
+							<PackageName><![CDATA[model]]></PackageName>
+							<ClassName><![CDATA[sheet1]]></ClassName>
+							<ItemName><![CDATA[sku_id]]></ItemName>
+						</ValueColumnReference>
+						<WeightColumnReference>
+							<PackageName><![CDATA[model]]></PackageName>
+							<ClassName><![CDATA[sheet1]]></ClassName>
+							<ItemName><![CDATA[prob]]></ItemName>
+						</WeightColumnReference>
+					</FrequencyQuery>
+					<SampleQuery>
+					<Id>1795381030373</Id>
+					<TableReference>
+					</TableReference>
+						<ValueColumnReference>
+						</ValueColumnReference>
+					</SampleQuery>
+					<OptionQuery>
+					<Id>1795381030374</Id>
+					<TableReference>
+					</TableReference>
+						<OptionColumnReference>
+						</OptionColumnReference>
+						<WeightColumnReference>
+						</WeightColumnReference>
+					</OptionQuery>										
+					<OptionListID><![CDATA[0]]></OptionListID>
+					<OptionValues>				
+					</OptionValues>				
+				</CustomDistribution>		
+			</CustomDistributions>
 
 			<EmbeddedObjects>
 				<EmbeddedObject>
@@ -475,9 +588,6 @@ if (p != null && !requestedParts.contains(p)) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[maxNumberOfLoads]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[3]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[newTrailer]]></Name>
@@ -920,6 +1030,14 @@ if (p != null && !requestedParts.contains(p)) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[productUnit picked = (productUnit) agent;
+requestedParts.remove(picked);
+
+productUnit replacement = add_productUnits();
+replacement.skuId = picked.skuId;
+skuCells.get(picked.skuId).store(replacement);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onRemove]]></Name>
@@ -1178,9 +1296,6 @@ if (p != null && !requestedParts.contains(p)) {
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[initialFillingPolicy]]></Name>
-							<Value Class="CodeValue">
-								<Code><![CDATA[self.INITIAL_FULL]]></Code>
-							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[newEntity]]></Name>
@@ -1401,6 +1516,53 @@ if (p != null && !requestedParts.contains(p)) {
 					<InitializationType>SPECIFIED_NUMBER</InitializationType>
 					<InitializationDatabaseTableQuery>
 						<Id>1794943523529</Id>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject>
+				<EmbeddedObject>
+					<Id>1795381783913</Id>
+					<Name><![CDATA[productUnits]]></Name>
+					<X>70</X><Y>700</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[model]]></PackageName>
+						<ClassName><![CDATA[productUnit]]></ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName><![CDATA[model]]></PackageName>
+							<ClassName><![CDATA[productUnit]]></ClassName>
+							<ItemName><![CDATA[1795381783908]]></ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+					</Parameters>
+					<ReplicationFlag>true</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code><![CDATA[100]]></Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InEnvironment>true</InEnvironment>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code><![CDATA[""]]></Code>
+					</LocationNameCode>
+					<InitializationType>EMPTY</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<Id>1795381783911</Id>
 						<TableReference>
 						</TableReference>
 					</InitializationDatabaseTableQuery>
@@ -2281,7 +2443,7 @@ if (p != null && !requestedParts.contains(p)) {
 						<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
 					</SpeedLimitValue>
 				</PointNode>
-				<Path SourceId="1794941849970" TargetId="1794941849972">
+				<Path SourceId="1794941849970" TargetId="1795383077364">
 					<Id>1794941849974</Id>
 					<Name><![CDATA[path13]]></Name>
 					<X>662</X><Y>379.99999999999994</Y>
@@ -2304,9 +2466,9 @@ if (p != null && !requestedParts.contains(p)) {
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>-25</X><Y>6.548780974747469E-15</Y><Z>0</Z></Point>
-						<Point><X>-433.9999999999999</X><Y>1.1368683772161603E-13</Y><Z>0</Z></Point>
-						<Point><X>-408.9999999999999</X><Y>1.0713805674686856E-13</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>-32</X><Y>8.38243964767676E-15</Y><Z>0</Z></Point>
+						<Point><X>-7</X><Y>1.8336586729292908E-15</Y><Z>0</Z></Point>
+						<Point><X>-57</X><Y>1.493122062242423E-14</Y><Z>0</Z></Point>
 					</Points>
 					<Bidirectional>true</Bidirectional>
 					<SpeedLimit>false</SpeedLimit>
@@ -2547,10 +2709,10 @@ if (p != null && !requestedParts.contains(p)) {
 					<Height>40</Height>
 					<Rotation>0.0</Rotation>
 				</RectangleNode>
-				<Path SourceId="1794941849960">
-					<Id>1794947727237</Id>
-					<Name><![CDATA[path17]]></Name>
-					<X>660</X><Y>300</Y>
+				<Path SourceId="1795383077364" TargetId="1794941849972">
+					<Id>1795383077367</Id>
+					<Name><![CDATA[path19]]></Name>
+					<X>610</X><Y>379.99999999999994</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2567,18 +2729,83 @@ if (p != null && !requestedParts.contains(p)) {
 						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
 					</Width>
 					<Points>
-						<Point><X>2</X><Y>2.5</Y><Z>0</Z></Point>
-						<Point><X>-22.977</X><Y>3.577</Y><Z>0</Z></Point>
-						<Point><X>26.977</X><Y>1.423</Y><Z>0</Z></Point>
-						<Point><X>60</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>35.023</X><Y>1.077</Y><Z>0</Z></Point>
-						<Point><X>60</X><Y>25</Y><Z>0</Z></Point>
-						<Point><X>60</X><Y>50</Y><Z>0</Z></Point>
-						<Point><X>60</X><Y>25</Y><Z>0</Z></Point>
-						<Point><X>85</X><Y>50</Y><Z>0</Z></Point>
-						<Point><X>140</X><Y>50</Y><Z>0</Z></Point>
-						<Point><X>115</X><Y>50</Y><Z>0</Z></Point>
-						<Point><X>40</X><Y>50</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>25</X><Y>-6.548780974747469E-15</Y><Z>0</Z></Point>
+						<Point><X>-25</X><Y>6.548780974747468E-15</Y><Z>0</Z></Point>
+						<Point><X>-381.9999999999999</X><Y>1.000653732941413E-13</Y><Z>0</Z></Point>
+						<Point><X>-356.9999999999999</X><Y>9.351659231939382E-14</Y><Z>0</Z></Point>
+						<Point><X>52</X><Y>-1.3621464427474736E-14</Y><Z>0</Z></Point>
+					</Points>
+					<Bidirectional>true</Bidirectional>
+					<SpeedLimit>false</SpeedLimit>
+					<SpeedLimitValue Class="CodeUnitValue">
+						<Code><![CDATA[10.0]]></Code>
+						<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+					</SpeedLimitValue>
+					<LimitNumberOfTransporters>false</LimitNumberOfTransporters>
+					<LimitNumberOfTransportersValue>10</LimitNumberOfTransportersValue>
+				</Path>
+				<PointNode>
+					<Id>1795383077364</Id>
+					<Name><![CDATA[node13]]></Name>
+					<X>620</X><Y>380</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<FakeNode>true</FakeNode>	
+					<Lock>false</Lock>
+					<Color>-14774017</Color>
+					<Radius>10</Radius>
+					<SpeedLimit>false</SpeedLimit>
+					<SpeedLimitValue Class="UnitValue">
+						<Value Class="Double">10</Value>
+						<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+					</SpeedLimitValue>
+				</PointNode>
+				<Path SourceId="1794941849960" TargetId="1795383077364">
+					<Id>1795383067224</Id>
+					<Name><![CDATA[path18]]></Name>
+					<X>662</X><Y>302.5</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LineColor>-14774017</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<LineWidth>1</LineWidth>
+					<PathType>dashedLine</PathType>
+					
+					<Width Class="UnitValue">
+						<Value Class="Double">1</Value>
+						<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+					</Width>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>-24.976999999999975</X><Y>1.0769999999999982</Y><Z>0</Z></Point>
+						<Point><X>24.976999999999975</X><Y>-1.0769999999999982</Y><Z>0</Z></Point>
+						<Point><X>58</X><Y>-2.5</Y><Z>0</Z></Point>
+						<Point><X>33.023000000000025</X><Y>-1.4230000000000018</Y><Z>0</Z></Point>
+						<Point><X>58</X><Y>22.5</Y><Z>0</Z></Point>
+						<Point><X>58</X><Y>47.5</Y><Z>0</Z></Point>
+						<Point><X>58</X><Y>22.5</Y><Z>0</Z></Point>
+						<Point><X>83</X><Y>47.5</Y><Z>0</Z></Point>
+						<Point><X>138</X><Y>47.5</Y><Z>0</Z></Point>
+						<Point><X>113</X><Y>47.5</Y><Z>0</Z></Point>
+						<Point><X>138</X><Y>72.5</Y><Z>0</Z></Point>
+						<Point><X>138</X><Y>147.5</Y><Z>0</Z></Point>
+						<Point><X>138</X><Y>122.5</Y><Z>0</Z></Point>
+						<Point><X>113</X><Y>147.5</Y><Z>0</Z></Point>
+						<Point><X>-42</X><Y>147.5</Y><Z>0</Z></Point>
+						<Point><X>-17</X><Y>147.5</Y><Z>0</Z></Point>
+						<Point><X>-42</X><Y>122.5</Y><Z>0</Z></Point>
+						<Point><X>-42</X><Y>87.5</Y><Z>0</Z></Point>
+						<Point><X>-42</X><Y>112.5</Y><Z>0</Z></Point>
+						<Point><X>-42</X><Y>62.5</Y><Z>0</Z></Point>
 					</Points>
 					<Bidirectional>true</Bidirectional>
 					<SpeedLimit>false</SpeedLimit>
@@ -3295,6 +3522,160 @@ if (p != null && !requestedParts.contains(p)) {
 			</Presentation>
 
 		</ActiveObjectClass>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+			<Id>1795381783905</Id>
+			<Name><![CDATA[productUnit]]></Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+				<Id>1795381783908</Id>
+				<Name><![CDATA[1795381783908]]></Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code><![CDATA[T extends Agent]]></Code>
+				</GenericParameterValue>
+				<GenericParameterLabel><![CDATA[Generic parameter:]]></GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor>-4144960</SceneBackgroundColor>
+            <EnvironmentResourceRef></EnvironmentResourceRef>
+            <EnvironmentType>NONE</EnvironmentType>
+            <EnvironmentRotationX>0</EnvironmentRotationX>
+            <EnvironmentRotationY>0</EnvironmentRotationY>
+            <EnvironmentRotationZ>0</EnvironmentRotationZ>
+            <EnvironmentIntensity>1</EnvironmentIntensity>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>false</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code><![CDATA[10]]></Code>
+					<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+				</VelocityCode>
+				<MessageType><![CDATA[Object]]></MessageType>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+				<EnableSteps>false</EnableSteps>
+				<StepDurationCode Class="CodeUnitValue">
+					<Code><![CDATA[1.0]]></Code>
+					<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+				</StepDurationCode>
+				<SpaceType>CONTINUOUS</SpaceType>
+				<WidthCode><![CDATA[500]]></WidthCode>
+				<HeightCode><![CDATA[500]]></HeightCode>
+				<ZHeightCode><![CDATA[0]]></ZHeightCode>
+				<ColumnsCountCode><![CDATA[100]]></ColumnsCountCode>
+				<RowsCountCode><![CDATA[100]]></RowsCountCode>
+				<NeigborhoodType>MOORE</NeigborhoodType>
+				<LayoutType>USER_DEF</LayoutType>
+				<NetworkType>USER_DEF</NetworkType>
+				<ConnectionsPerAgentCode><![CDATA[2]]></ConnectionsPerAgentCode>
+				<ConnectionsRangeCode><![CDATA[50]]></ConnectionsRangeCode>
+				<NeighborLinkFractionCode><![CDATA[0.95]]></NeighborLinkFractionCode>
+				<MCode><![CDATA[10]]></MCode>
+				<LineStyle>SOLID</LineStyle>
+				<LineWidth>1</LineWidth>
+				<LineColor>-16777216</LineColor>
+				<LineZOrder>UNDER_AGENTS</LineZOrder>
+				<LineArrow>NONE</LineArrow>
+				<LineArrowPosition>END</LineArrowPosition>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+					<Id>1795381783904</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1795420800000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code><![CDATA[0]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code><![CDATA[1]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+				<Id>1795381783906</Id>
+				<Name><![CDATA[scale]]></Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>10</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1795381783909</CurrentLevel>
+			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1795381895813</Id>
+					<Name><![CDATA[skuId]]></Name>
+					<X>100</X><Y>90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+					</Properties>
+				</Variable>
+			</Variables>
+
+			<ContainerLinks>
+				<ContainerLink>
+					<Id>1795381783919</Id>
+					<Name><![CDATA[main]]></Name>
+					<X>50</X><Y>-100</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[model]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+					</ActiveObjectClass>
+				</ContainerLink>
+			</ContainerLinks>
+
+			<Presentation>
+				<Level>
+					<Id>1795381783909</Id>
+					<Name><![CDATA[level]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+
+
+				</Level>
+			</Presentation>
+
+		</ActiveObjectClass>
 	</ActiveObjectClasses>
 	<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
 	<MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
@@ -3314,6 +3695,37 @@ if (p != null && !requestedParts.contains(p)) {
 		<AutoExport>false</AutoExport>
 		<ShutdownCompact>false</ShutdownCompact>
 		<ImportSettings>
+			<ExternalConnection>
+				<Id>1795380820852</Id>
+				<Name><![CDATA[database]]></Name>
+				<X>0</X><Y>0</Y>
+				<Label><X>10</X><Y>0</Y></Label>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>true</PresentationFlag>
+				<ShowLabel>true</ShowLabel>
+				<DatabaseType>EXCEL_ACCESS</DatabaseType>
+				<ConnectionURL><![CDATA[]]></ConnectionURL>
+				<ConnectOnStartup>true</ConnectOnStartup>
+				<DatabaseName><![CDATA[]]></DatabaseName>
+				<ResourceReference>
+					<PackageName><![CDATA[model]]></PackageName>
+					<ClassName><![CDATA[/Users/demetriodean/Desktop/metafoodx/METAFOODX-Forecasting/AmazonDupe/product_demand_top_50.xlsx]]></ClassName>
+				</ResourceReference>
+				<Host><![CDATA[localhost]]></Host>
+				<JdbcDriverClassName><![CDATA[net.sourceforge.jtds.jdbc.Driver]]></JdbcDriverClassName>
+				<Login><![CDATA[]]></Login>
+				<Password><![CDATA[]]></Password>
+			</ExternalConnection>
+			<TableImportSettings>
+				<Id>1795380852627</Id>
+				<TableReference>
+					<PackageName><![CDATA[model]]></PackageName>
+					<ClassName><![CDATA[sheet1]]></ClassName>
+				</TableReference>
+				<ConnectionIndex>0</ConnectionIndex>
+				<ExternalTableName><![CDATA["Sheet1"]]></ExternalTableName>
+				<AutoImport>false</AutoImport>
+			</TableImportSettings>
 		</ImportSettings>
 		<ExportSettings>
 		</ExportSettings>
@@ -3411,6 +3823,12 @@ if (p != null && !requestedParts.contains(p)) {
 		<Resource>
 			<Id>1794947632267</Id>
 			<Path><![CDATA[3d/agv.dae]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1795380853032</Id>
+			<Path><![CDATA[/Users/demetriodean/Desktop/metafoodx/METAFOODX-Forecasting/AmazonDupe/product_demand_top_50.xlsx]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
