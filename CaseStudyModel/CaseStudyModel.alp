@@ -757,6 +757,22 @@ fulfillDemand();]]></Action>
 }]]></Body>
 				</Function>
 			</Functions>
+			<Connectivity>
+				<TextFile>
+					<Id>1796082946705</Id>
+					<Name><![CDATA[orderFile]]></Name>
+					<X>1630</X><Y>250</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<FileType>FILE</FileType>
+					<Url><![CDATA[]]></Url>
+					<FileMode>READ</FileMode>
+					<CharsetName>null</CharsetName>
+					<Separators></Separators>
+				</TextFile>
+			</Connectivity>
 
 			<EmbeddedObjects>
 				<EmbeddedObject>
@@ -4672,6 +4688,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorPathDescriptor]]></ClassName>
 								<ItemName><![CDATA[1514281812596]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
@@ -4801,6 +4820,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorSimpleStationDescriptor]]></ClassName>
 								<ItemName><![CDATA[1513941038050]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
@@ -5031,6 +5053,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorPathDescriptor]]></ClassName>
 								<ItemName><![CDATA[1514281812596]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
@@ -5191,6 +5216,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorPathDescriptor]]></ClassName>
 								<ItemName><![CDATA[1514281812596]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
@@ -5320,6 +5348,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorSimpleStationDescriptor]]></ClassName>
 								<ItemName><![CDATA[1513941038050]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
@@ -5482,6 +5513,9 @@ agent.quantity = 1;]]></Code>
 								<ClassName><![CDATA[ConveyorPathDescriptor]]></ClassName>
 								<ItemName><![CDATA[1514281812596]]></ItemName>
 							</GenericParameterSubstituteReference>
+							<GenericParameterSubstituteValue Class="CodeValue">
+								<Code><![CDATA[Products]]></Code>
+							</GenericParameterSubstituteValue>
 						</GenericParameterSubstitute>
 						<Parameters>
 							<Parameter>
