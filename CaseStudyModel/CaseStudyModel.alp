@@ -18,6 +18,7 @@
 		<ActiveObjectClass>
 			<Id>1795588741057</Id>
 			<Name><![CDATA[Main]]></Name>
+			<StartupCode><![CDATA[loadOrders();]]></StartupCode>
 			<Generic>false</Generic>
 			<GenericParameter>
 				<Id>1795588741060</Id>
@@ -193,6 +194,132 @@
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[0]]></Code>
 						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247048572</Id>
+					<Name><![CDATA[orderRows]]></Name>
+					<X>2360</X><Y>500</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[ArrayList<String[]>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new ArrayList<String[]>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247065014</Id>
+					<Name><![CDATA[orderTimes]]></Name>
+					<X>2360</X><Y>540</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[ArrayList<Long>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new ArrayList<Long>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247088406</Id>
+					<Name><![CDATA[skuPool]]></Name>
+					<X>2360</X><Y>580</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[ArrayList<String>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new ArrayList<String>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247116692</Id>
+					<Name><![CDATA[pickRequests]]></Name>
+					<X>2360</X><Y>620</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[ArrayList<Integer>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new ArrayList<Integer>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247135521</Id>
+					<Name><![CDATA[nextOrderRow]]></Name>
+					<X>2360</X><Y>660</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247148649</Id>
+					<Name><![CDATA[seenOrders]]></Name>
+					<X>2360</X><Y>700</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[HashSet<String>]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new HashSet<String>()]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247166288</Id>
+					<Name><![CDATA[ordersLoaded]]></Name>
+					<X>2360</X><Y>740</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[boolean]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247767247</Id>
+					<Name><![CDATA[unitsCompleted]]></Name>
+					<X>2360</X><Y>820</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796247786260</Id>
+					<Name><![CDATA[totalFulfillmentTime]]></Name>
+					<X>2360</X><Y>860</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
 					</Properties>
 				</Variable>
 			</Variables>
@@ -691,13 +818,33 @@
 						</RecurrenceCode>
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
-					<Action><![CDATA[int orderSize = uniform_discr(4, 10);
+					<Action><![CDATA[
+if (!ordersLoaded)
+    return;
 
-totalOrders++;
-totalDemand += orderSize;
-pendingDemand += orderSize;
+double elapsedSeconds = time(SECOND) - 1800;
 
-fulfillDemand();]]></Action>
+while (nextOrderRow < orderRows.size()) {
+
+    if (orderTimes.get(nextOrderRow) > elapsedSeconds)
+        break;
+
+    String[] row = orderRows.get(nextOrderRow);
+
+    String orderID = row[1].trim();
+
+    if (seenOrders.add(orderID)) {
+        totalOrders++;
+    }
+
+    totalDemand++;
+    pendingDemand++;
+
+    pickRequests.add(nextOrderRow);
+
+    nextOrderRow++;
+}
+]]></Action>
 				</Event>
 				<Event>
 					<Id>1795747373781</Id>
@@ -724,7 +871,7 @@ fulfillDemand();]]></Action>
 							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 						</OccurrenceTime>
 						<RecurrenceCode Class="CodeUnitValue">
-							<Code><![CDATA[1]]></Code>
+							<Code><![CDATA[5]]></Code>
 							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
 						</RecurrenceCode>
 						<Condition><![CDATA[false]]></Condition>
@@ -745,16 +892,134 @@ fulfillDemand();]]></Action>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
-					<Body><![CDATA[while (pendingDemand > 0 && wait.size() > 0) {
+					<Body><![CDATA[
+for (int i = 0; i < pickRequests.size();) {
 
-    Products p = wait.get(0);
+    int rowIndex = pickRequests.get(i);
 
-    if (!wait.free(p)) {
-        break;
+    String[] row = orderRows.get(rowIndex);
+
+    String requiredSKU = row[3].trim();
+
+    String orderID = row[1].trim();
+
+    Products selected = null;
+
+    // Search stored inventory
+    for (int j = 0; j < wait.size(); j++) {
+
+        Products p = wait.get(j);
+
+        if (!p.allocated &&
+            requiredSKU.equals(p.sku)) {
+
+            selected = p;
+            break;
+        }
     }
 
-    pendingDemand--;
-}]]></Body>
+    if (selected == null) {
+
+        // SKU unavailable: retain request
+        i++;
+        continue;
+    }
+
+    selected.allocated = true;
+    selected.orderID = orderID;
+
+    selected.orderArrivalTime =
+        orderTimes.get(rowIndex) + 1800;
+
+    if (wait.free(selected)) {
+
+        pickRequests.remove(i);
+        pendingDemand--;
+
+    } else {
+
+        selected.allocated = false;
+        selected.orderID = "";
+        i++;
+    }
+}
+]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796247210172</Id>
+					<Name><![CDATA[loadOrders]]></Name>
+					<X>2360</X><Y>780</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Body><![CDATA[orderRows = new ArrayList<String[]>();
+orderTimes = new ArrayList<Long>();
+skuPool = new ArrayList<String>();
+pickRequests = new ArrayList<Integer>();
+seenOrders = new HashSet<String>();
+
+nextOrderRow = 0;
+ordersLoaded = false;
+
+java.time.format.DateTimeFormatter fmt =
+    java.time.format.DateTimeFormatter
+    .ofPattern("dd/MM/yyyy HH:mm:ss");
+
+java.time.LocalDate previousDay = null;
+
+int dayIndex = -1;
+
+orderFile.readLine(); // Skip CSV header
+
+while (orderFile.canReadMore()) {
+
+    String line = orderFile.readLine();
+
+    if (line == null || line.trim().isEmpty())
+        continue;
+
+    String[] row = line.split(";", -1);
+
+    if (row.length != 8)
+        continue;
+
+    java.time.LocalDateTime timestamp =
+        java.time.LocalDateTime.parse(
+            row[5].trim(), fmt
+        );
+
+    java.time.LocalDate day =
+        timestamp.toLocalDate();
+
+    if (!day.equals(previousDay)) {
+        dayIndex++;
+        previousDay = day;
+    }
+
+    long secondsFromShiftStart =
+        timestamp.toLocalTime().toSecondOfDay()
+        - 7 * 3600;
+
+    long arrivalSecond =
+        dayIndex * 28800L + secondsFromShiftStart;
+
+    orderRows.add(row);
+    orderTimes.add(arrivalSecond);
+
+    // One entry per historical picking request
+    skuPool.add(row[3].trim());
+}
+
+ordersLoaded = true;
+
+traceln("Order rows: " + orderRows.size());
+traceln("Working days: " + (dayIndex + 1));
+traceln("SKU count: " +
+    new HashSet<String>(skuPool).size());
+]]></Body>
 				</Function>
 			</Functions>
 			<Connectivity>
@@ -768,6 +1033,10 @@ fulfillDemand();]]></Action>
 					<ShowLabel>true</ShowLabel>
 					<FileType>FILE</FileType>
 					<Url><![CDATA[]]></Url>
+					<ResourceReference>
+						<PackageName><![CDATA[casestudymodel]]></PackageName>
+						<ClassName><![CDATA[Customer_Order_30_Working_Days.csv]]></ClassName>
+					</ResourceReference>
 					<FileMode>READ</FileMode>
 					<CharsetName>null</CharsetName>
 					<Separators></Separators>
@@ -2318,6 +2587,14 @@ agent.parentTruck = null;]]></Code>
 					<Parameters>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[unitsPicked += agent.quantity;
+
+unitsCompleted++;
+
+totalFulfillmentTime +=
+    time(SECOND) - agent.orderArrivalTime;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[destroyEntity]]></Name>
@@ -3893,7 +4170,18 @@ incomingCargo.peekFirst().dockID == 2 ? nodeDock2 : nodeDock1]]></Code>
 							<Value Class="CodeValue">
 								<Code><![CDATA[agent.parentTruck = incomingCargo.removeFirst();
 agent.dockID = agent.parentTruck.dockID;
-agent.quantity = 1;]]></Code>
+agent.quantity = 1;
+agent.parentTruck = incomingCargo.removeFirst();
+
+agent.dockID = agent.parentTruck.dockID;
+
+agent.quantity = 1;
+
+agent.sku = skuPool.get(
+    uniform_discr(0, skuPool.size() - 1)
+);
+
+agent.allocated = false;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -11420,6 +11708,42 @@ agent.quantity = 1;]]></Code>
 			</ScaleRuler>
 			<CurrentLevel>1795666939604</CurrentLevel>
 			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1796156740658</Id>
+					<Name><![CDATA[orderID]]></Name>
+					<X>200</X><Y>280</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796156759584</Id>
+					<Name><![CDATA[allocated]]></Name>
+					<X>200</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[boolean]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796246988734</Id>
+					<Name><![CDATA[orderArrivalTime]]></Name>
+					<X>200</X><Y>340</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
 				<Variable Class="Parameter">
 					<Id>1795744234945</Id>
 					<Name><![CDATA[dockID]]></Name>
@@ -11503,6 +11827,48 @@ agent.quantity = 1;]]></Code>
 						<SdArray>false</SdArray>
 						<ParameterEditor>
 							<Id>1795744280239</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1796156704525</Id>
+					<Name><![CDATA[reference]]></Name>
+					<X>200</X><Y>230</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[String]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<ParameterEditor>
+							<Id>1796156704523</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
+				<Variable Class="Parameter">
+					<Id>1796156721912</Id>
+					<Name><![CDATA[sizeCode]]></Name>
+					<X>200</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[String]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<ParameterEditor>
+							<Id>1796156721910</Id>
 							<EditorContolType>TEXT_BOX</EditorContolType>
 							<MinSliderValue><![CDATA[0]]></MinSliderValue>
 							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
@@ -11982,6 +12348,12 @@ agent.quantity = 1;]]></Code>
 		<Resource>
 			<Id>1795742198377</Id>
 			<Path><![CDATA[3d/truck.dae]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1796246872948</Id>
+			<Path><![CDATA[Customer_Order_30_Working_Days.csv]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
