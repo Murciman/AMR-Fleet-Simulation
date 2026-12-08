@@ -2838,6 +2838,10 @@ replenishCell(agent.homeCell);]]></Code>
 							<PackageName><![CDATA[casestudymodel]]></PackageName>
 							<ClassName><![CDATA[Full layout-Model.jpg]]></ClassName>
 						</ImageResourceReference>
+						<ImageResourceReference>
+							<PackageName><![CDATA[casestudymodel]]></PackageName>
+							<ClassName><![CDATA[Full layout-Model.jpg]]></ClassName>
+						</ImageResourceReference>
 					</ImageFiles>
 					<OriginalSize>false</OriginalSize>
 				</Image>
@@ -9508,6 +9512,19 @@ replenishCell(agent.homeCell);]]></Code>
 					<Latitude>0.0</Latitude>
 					<Longitude>0.0</Longitude>
                 </EmbeddedObjectPresentation>
+				<Control Type="Window3D">
+					<Id>1796760346226</Id>
+					<Name><![CDATA[window3d]]></Name>
+					<X>100</X><Y>-1140</Y>
+					<Width>1360</Width>
+					<Height>920</Height>
+					<MakeDefaultViewArea>true</MakeDefaultViewArea>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ShowLabel>false</ShowLabel>
+					<FollowCamera>false</FollowCamera>
+					<NavigationType>full</NavigationType>
+					<FarClippingDistance>2000</FarClippingDistance>
+				</Control>
 			</Presentation>
 
 				</Level>
@@ -10599,12 +10616,6 @@ replenishCell(agent.homeCell);]]></Code>
 	</Experiments>
 	<ModelResources>
 		<Resource>
-			<Id>1795590710279</Id>
-			<Path><![CDATA[Full layout-Model.jpg]]></Path>
-			<ReferencedFromUserCode>false</ReferencedFromUserCode>
-			<Location>FILE_SYSTEM</Location>
-		</Resource>
-		<Resource>
 			<Id>1795595940705</Id>
 			<Path><![CDATA[3d/forklift.dae]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
@@ -10643,6 +10654,12 @@ replenishCell(agent.homeCell);]]></Code>
 		<Resource>
 			<Id>1796327967604</Id>
 			<Path><![CDATA[warehouse_cell_mapping.csv]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1796760368510</Id>
+			<Path><![CDATA[Full layout-Model.jpg]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
