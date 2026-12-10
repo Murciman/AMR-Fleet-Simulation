@@ -435,7 +435,7 @@ conveyor.sendAnimationToBack();]]></StartupCode>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
 						<Type><![CDATA[int]]></Type>        
 						<InitialValue Class="CodeValue">
-							<Code><![CDATA[1]]></Code>
+							<Code><![CDATA[10]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -463,6 +463,21 @@ conveyor.sendAnimationToBack();]]></StartupCode>
 						<Type><![CDATA[int[]]]></Type>        
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[new int[] {0, numRobots, numRobots, numRobots}]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796944661159</Id>
+					<Name><![CDATA[avgRobotUtilization]]></Name>
+					<X>2160</X><Y>1040</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -990,6 +1005,46 @@ while (nextOrderRow < orderRows.size()) {
 dispatchOrders();
 ]]></Action>
 				</Event>
+				<Event>
+					<Id>1796944717035</Id>
+					<Name><![CDATA[updateUtilization]]></Name>
+					<X>2040</X><Y>920</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties TriggerType="timeout" Mode="cyclic">
+						<Timeout Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</Timeout>
+						<Rate Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="RateUnits"><![CDATA[PER_MINUTE]]></Unit>
+						</Rate>
+						<Id>1796944717033</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1796976000000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+						</RecurrenceCode>
+						<Condition><![CDATA[false]]></Condition>
+					</Properties>
+					<Action><![CDATA[avgRobotUtilization = (
+    RobotFleet.utilization() * RobotFleet.size()
+    + RobotFleet1.utilization() * RobotFleet1.size()
+    + RobotFleet2.utilization() * RobotFleet2.size()
+) / (
+    RobotFleet.size()
+    + RobotFleet1.size()
+    + RobotFleet2.size()
+);]]></Action>
+				</Event>
 			</Events>
 			<Functions>
 				<Function AccessType="default" StaticFunction="false">
@@ -1475,7 +1530,7 @@ for (int i = 0; i < pickRequests.size();) {
 					<Url><![CDATA[]]></Url>
 					<ResourceReference>
 						<PackageName><![CDATA[casestudymodel]]></PackageName>
-						<ClassName><![CDATA[Customer_Order_30_Working_Days.csv]]></ClassName>
+						<ClassName><![CDATA[Customer_Order_30_Days_25pct.csv]]></ClassName>
 					</ResourceReference>
 					<FileMode>READ</FileMode>
 					<CharsetName>null</CharsetName>
@@ -2524,6 +2579,15 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+agent.assignedRobot = r;
+
+r.destination = agent.locationID;
+r.dropOffDestination = "CV-1";
+r.robotStatus = 1;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeSRM]]></Name>
@@ -2560,6 +2624,14 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+r.destination = "Idle";
+r.robotStatus = 0;
+
+agent.assignedRobot = null;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseSRM]]></Name>
@@ -4203,6 +4275,15 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+agent.assignedRobot = r;
+
+r.destination = agent.locationID;
+r.dropOffDestination = "CV-2";
+r.robotStatus = 1;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeSRM]]></Name>
@@ -4239,6 +4320,14 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+r.destination = "Idle";
+r.robotStatus = 0;
+
+agent.assignedRobot = null;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseSRM]]></Name>
@@ -4935,6 +5024,15 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+agent.assignedRobot = r;
+
+r.destination = agent.locationID;
+r.dropOffDestination = "CV-3";
+r.robotStatus = 1;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onSeizeSRM]]></Name>
@@ -4971,6 +5069,14 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseTransporter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[Robot r = (Robot) unit;
+
+r.destination = "Idle";
+r.robotStatus = 0;
+
+agent.assignedRobot = null;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onReleaseSRM]]></Name>
@@ -12196,6 +12302,75 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 
 					<Z>0</Z>
 				</ConveyorNetwork>
+    			<TimePlot>
+					<Id>1796944804136</Id>
+					<Name><![CDATA[plot]]></Name>
+					<X>1660</X><Y>1100</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<AutoUpdate>true</AutoUpdate>
+					<RecurrenceProperties>
+						<Id>1796944804135</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1796976000000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[1]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+						</RecurrenceCode>
+					</RecurrenceProperties>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Width>620</Width>
+					<Height>400</Height>
+					<BackgroundColor/>
+					<BorderColor/>
+					<ChartArea>
+						<XOffset>50</XOffset>
+						<YOffset>30</YOffset>
+						<Width>540</Width>
+						<Height>310</Height>
+						<BackgroundColor>-1</BackgroundColor>
+						<BorderColor>-16777216</BorderColor>
+						<GridColor>-12566464</GridColor>
+					</ChartArea>
+					<Legend>
+						<Place>SOUTH</Place>
+						<TextColor>-16777216</TextColor>
+						<Size>30</Size>
+					</Legend>
+					<Labels>
+						<HorLabelsPosition>DEFAULT</HorLabelsPosition>
+						<VerLabelsPosition>DEFAULT</VerLabelsPosition>
+						<TextColor>-12566464</TextColor>
+					</Labels>
+					<ShowLegend>true</ShowLegend>
+					<TimeWindowsMovementType>MOVEMENT_WITH_TIME</TimeWindowsMovementType>		
+					<TimeWindowUnits>HOUR</TimeWindowUnits>
+					<VerScaleFromExpression><![CDATA[0]]></VerScaleFromExpression>
+					<VerScaleToExpression><![CDATA[1]]></VerScaleToExpression>
+					<VerScaleType>AUTO</VerScaleType>
+					<DrawLine>true</DrawLine>
+					<Interpolation>LINEAR</Interpolation>
+					<DatasetExpression>  
+						<Title><![CDATA[pendingDemand]]></Title>
+					<Id>1796944804138</Id>
+					<Color>-9728477</Color>
+					<Expression2><![CDATA[pendingDemand]]></Expression2>
+					<Expression2Flag>true</Expression2Flag>
+						<PointStyle>CIRCLE</PointStyle>
+						<LineWidth>1.0</LineWidth>
+					</DatasetExpression>
+					<SamplesToKeep>20000</SamplesToKeep>
+					<TimeWindowExpression><![CDATA[5]]></TimeWindowExpression>
+					<FillAreaUnderLine>false</FillAreaUnderLine>
+					<LabelFormat>MODEL_TIME_UNITS</LabelFormat>
+    			</TimePlot>
 			</Presentation>
 
 				</Level>
@@ -12546,6 +12721,53 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
 			</ScaleRuler>
 			<CurrentLevel>1795657829551</CurrentLevel>
+			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1796943713356</Id>
+					<Name><![CDATA[destination]]></Name>
+					<X>70</X><Y>70</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA["Idle"]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796943738256</Id>
+					<Name><![CDATA[robotStatus]]></Name>
+					<X>80</X><Y>110</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796944297342</Id>
+					<Name><![CDATA[dropOffDestination]]></Name>
+					<X>80</X><Y>150</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+			</Variables>
 
 
 			<Presentation>
@@ -12592,7 +12814,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 						</ColorMapping>
 					</ColorTable>
 					<AutoScale>true</AutoScale>
-					<Scale>1.0</Scale>
+					<Scale>3.0</Scale>
 					<Rotation>0.0</Rotation>
 					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
 					<SelectedAnimationPose></SelectedAnimationPose>
@@ -12600,6 +12822,33 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<InternalLighting>OFF</InternalLighting>
 					<IgnoreSceneLights>false</IgnoreSceneLights>
 				</Figure3D>
+				<Text>
+					<Id>1796943841770</Id>
+					<Name><![CDATA[destinationText]]></Name>
+					<X>-10</X><Y>-20</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>30</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<ColorCode><![CDATA[getState() == TransporterState.DELIVERING
+    ? green
+    : robotStatus == 1 ? red : gray]]></ColorCode>
+					<Text><![CDATA[text]]></Text>
+					<TextCode><![CDATA[getState() == TransporterState.DELIVERING
+    ? dropOffDestination
+    : destination]]></TextCode>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
 			</Presentation>
 
 				</Level>
@@ -12785,6 +13034,21 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<ShowLabel>true</ShowLabel>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
 						<Type><![CDATA[int]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796943767971</Id>
+					<Name><![CDATA[assignedRobot]]></Name>
+					<X>210</X><Y>500</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[Robot]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[null]]></Code>
+						</InitialValue>
 					</Properties>
 				</Variable>
 				<Variable Class="Parameter">
@@ -13279,8 +13543,8 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 				<StopOption><![CDATA[Stop at specified date]]></StopOption>
 				<InitialDate><![CDATA[1795564800000]]></InitialDate>
 				<InitialTime><![CDATA[0.0]]></InitialTime>
-				<FinalDate><![CDATA[1798156800000]]></FinalDate>
-				<FinalTime><![CDATA[100.0]]></FinalTime>
+				<FinalDate><![CDATA[1795582800000]]></FinalDate>
+				<FinalTime><![CDATA[300.0]]></FinalTime>
 			</ModelTimeProperties>
 			<BypassInitialScreen>true</BypassInitialScreen>
 		</SimulationExperiment>	
@@ -13323,14 +13587,14 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
 		<Resource>
-			<Id>1796246872948</Id>
-			<Path><![CDATA[Customer_Order_30_Working_Days.csv]]></Path>
+			<Id>1796327967604</Id>
+			<Path><![CDATA[warehouse_cell_mapping.csv]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
 		<Resource>
-			<Id>1796327967604</Id>
-			<Path><![CDATA[warehouse_cell_mapping.csv]]></Path>
+			<Id>1796943089883</Id>
+			<Path><![CDATA[Customer_Order_30_Days_25pct.csv]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
