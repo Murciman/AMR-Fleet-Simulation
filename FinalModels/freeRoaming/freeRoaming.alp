@@ -4,7 +4,7 @@
 	         AnyLogic Project File
 *************************************************
 -->
-<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.202609221912" AlpVersion="8.9.10">
+<AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.202609221911" AlpVersion="8.9.10">
 <Model>
 	<Id>1795588741053</Id>
 	<Name><![CDATA[freeRoaming]]></Name>
@@ -2080,7 +2080,7 @@ return 3;]]></Body>
 						<Parameter>
 							<Name><![CDATA[drawMode]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[self.COLOR_INDICATION]]></Code>
+								<Code><![CDATA[self.AGENT_ANIMATION]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -5428,6 +5428,51 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
 
 			<Presentation>
+				<Rectangle>
+					<Id>1797006889881</Id>
+					<Name><![CDATA[rectangle]]></Name>
+					<X>60</X><Y>260</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>-20</Z>
+					<ZHeight>10</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>1100</Width>
+					<Height>20</Height>
+					<Rotation>0.0</Rotation>
+					<FillColor>-8355712</FillColor>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
+				<Image>
+					<Id>1797006390876</Id>
+					<Name><![CDATA[image1]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Lock>true</Lock>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>-1</Z>
+					<Width>1240</Width>
+					<Height>1600</Height>
+					<Rotation>0.0</Rotation>
+					<ImageFiles>
+						<ImageResourceReference>
+							<PackageName><![CDATA[freeroam]]></PackageName>
+							<ClassName><![CDATA[Full layout-Model.jpg]]></ClassName>
+						</ImageResourceReference>
+					</ImageFiles>
+					<OriginalSize>false</OriginalSize>
+				</Image>
 				<Image>
 					<Id>1795590704199</Id>
 					<Name><![CDATA[image]]></Name>
@@ -5446,7 +5491,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<ImageFiles>
 						<ImageResourceReference>
 							<PackageName><![CDATA[freeroam]]></PackageName>
-							<ClassName><![CDATA[Full layout-Model.jpg]]></ClassName>
+							<ClassName><![CDATA[/Users/akarshsharma/Documents/GitHub/AmazonDupe/NoInboundModel3/freeRoaming/Full layout-Model.jpg]]></ClassName>
 						</ImageResourceReference>
 					</ImageFiles>
 					<OriginalSize>false</OriginalSize>
@@ -5568,7 +5613,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<PlaceAtSides>false</PlaceAtSides>
 					<OddAtTheLeft>true</OddAtTheLeft>
 					<FillColor>-1644806</FillColor>
-					<LineColor>-14774017</LineColor>
+					<LineColor>-16777088</LineColor>
 					<Rotation>90.0</Rotation>
 					<Angle>0.0</Angle>
 					<Flipped>false</Flipped>
@@ -5706,7 +5751,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<PlaceAtSides>false</PlaceAtSides>
 					<OddAtTheLeft>true</OddAtTheLeft>
 					<FillColor>-1644806</FillColor>
-					<LineColor>-14774017</LineColor>
+					<LineColor>-16777088</LineColor>
 					<Rotation>90.0</Rotation>
 					<Angle>0.0</Angle>
 					<Flipped>false</Flipped>
@@ -6392,7 +6437,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<PlaceAtSides>false</PlaceAtSides>
 					<OddAtTheLeft>true</OddAtTheLeft>
 					<FillColor>-1644806</FillColor>
-					<LineColor>-14774017</LineColor>
+					<LineColor>-16777088</LineColor>
 					<Rotation>90.0</Rotation>
 					<Angle>0.0</Angle>
 					<Flipped>false</Flipped>
@@ -12604,6 +12649,81 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 					<FillAreaUnderLine>false</FillAreaUnderLine>
 					<LabelFormat>MODEL_TIME_UNITS</LabelFormat>
     			</TimePlot>
+				<Control Type="Window3D">
+					<Id>1797006251503</Id>
+					<Name><![CDATA[window3d]]></Name>
+					<X>440</X><Y>-1260</Y>
+					<Width>1980</Width>
+					<Height>1240</Height>
+					<MakeDefaultViewArea>true</MakeDefaultViewArea>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ShowLabel>false</ShowLabel>
+					<FollowCamera>false</FollowCamera>
+					<NavigationType>full</NavigationType>
+					<FarClippingDistance>2000</FarClippingDistance>
+				</Control>
+				<Wall>
+					<Id>1797006784120</Id>
+					<Name><![CDATA[wall]]></Name>
+					<X>80</X><Y>320</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LineColor>-3308225</LineColor>
+					<LineWidth>2</LineWidth>
+					<LineMaterial>null</LineMaterial>
+					<FillingType>HATCHED_AREA</FillingType>
+					<ZHeight>20</ZHeight>
+					<Closed>false</Closed>
+					<Points>
+						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>50</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>25</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>1030</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>1005</Y><Z>0</Z></Point>
+						<Point><X>25</X><Y>1030</Y><Z>0</Z></Point>
+						<Point><X>1070</X><Y>1030</Y><Z>0</Z></Point>
+						<Point><X>1045</X><Y>1030</Y><Z>0</Z></Point>
+						<Point><X>1070.116</X><Y>1005</Y><Z>0</Z></Point>
+						<Point><X>1075</X><Y>-45</Y><Z>0</Z></Point>
+						<Point><X>1074.884</X><Y>-20</Y><Z>0</Z></Point>
+						<Point><X>1050</X><Y>-45</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-45</Y><Z>0</Z></Point>
+						<Point><X>25</X><Y>-45</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-20</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-20</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-45</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>20</Y><Z>0</Z></Point>
+					</Points>
+				</Wall>
+				<DensityMap>
+					<Id>1797007782302</Id>
+					<Name><![CDATA[densityMap]]></Name>
+					<X>940</X><Y>900</Y>
+					<Label><X>-15</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<Width>10</Width>
+					<Height>200</Height>
+					<Transparency>0.25</Transparency>
+					<CriticalDensity>1.5</CriticalDensity>
+					<BasedOn>NETWORK</BasedOn>
+					<Type>TRANSPORTER</Type>
+					<TimePeriod>COMPLETE</TimePeriod>
+					<WindowTime Class="UnitValue">
+						<Value Class="Double">5</Value>
+						<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+					</WindowTime>
+					<DisplayedValue>MAX</DisplayedValue>
+					<EnableAttenuation>true</EnableAttenuation>
+					<ColorScheme>LOGARITHMIC</ColorScheme>
+				</DensityMap>
 			</Presentation>
 
 				</Level>
@@ -13441,7 +13561,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 						</ColorMapping>
 					</ColorTable>
 					<AutoScale>true</AutoScale>
-					<Scale>1.0</Scale>
+					<Scale>1.5</Scale>
 					<Rotation>0.0</Rotation>
 					<AxisOrder>XYZ_AXIS_ORDER</AxisOrder>
 					<SelectedAnimationPose></SelectedAnimationPose>
@@ -13839,7 +13959,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 	<ModelResources>
 		<Resource>
 			<Id>1795590710279</Id>
-			<Path><![CDATA[Full layout-Model.jpg]]></Path>
+			<Path><![CDATA[/Users/akarshsharma/Documents/GitHub/AmazonDupe/NoInboundModel3/freeRoaming/Full layout-Model.jpg]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
@@ -13882,6 +14002,12 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 		<Resource>
 			<Id>1796943089883</Id>
 			<Path><![CDATA[Customer_Order_30_Days_25pct.csv]]></Path>
+			<ReferencedFromUserCode>false</ReferencedFromUserCode>
+			<Location>FILE_SYSTEM</Location>
+		</Resource>
+		<Resource>
+			<Id>1797006397679</Id>
+			<Path><![CDATA[Full layout-Model.jpg]]></Path>
 			<ReferencedFromUserCode>false</ReferencedFromUserCode>
 			<Location>FILE_SYSTEM</Location>
 		</Resource>
