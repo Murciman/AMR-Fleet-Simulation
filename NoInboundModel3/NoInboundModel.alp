@@ -435,7 +435,7 @@ conveyor.sendAnimationToBack();]]></StartupCode>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
 						<Type><![CDATA[int]]></Type>        
 						<InitialValue Class="CodeValue">
-							<Code><![CDATA[10]]></Code>
+							<Code><![CDATA[4]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -2081,7 +2081,7 @@ for (int i = 0; i < pickRequests.size();) {
 						<Parameter>
 							<Name><![CDATA[maximumSpeed]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[.04]]></Code>
+								<Code><![CDATA[.06]]></Code>
 								<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
 							</Value>
 						</Parameter>
@@ -2687,6 +2687,9 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[dispatchingPolicy]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.DISPATCHING_POLICY_SOME_TRANSPORTER]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[resourceRating]]></Name>
@@ -3518,7 +3521,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 						<Parameter>
 							<Name><![CDATA[maximumSpeed]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[.04]]></Code>
+								<Code><![CDATA[.06]]></Code>
 								<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
 							</Value>
 						</Parameter>
@@ -3803,7 +3806,7 @@ avgRetrievalMin += ((time(SECOND) - agent.orderArrivalTime) / 60.0
 						<Parameter>
 							<Name><![CDATA[maximumSpeed]]></Name>
 							<Value Class="CodeUnitValue">
-								<Code><![CDATA[.04]]></Code>
+								<Code><![CDATA[.06]]></Code>
 								<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
 							</Value>
 						</Parameter>
@@ -4421,6 +4424,9 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[dispatchingPolicy]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.DISPATCHING_POLICY_SOME_TRANSPORTER]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[resourceRating]]></Name>
@@ -5198,6 +5204,9 @@ totalFulfillmentTime +=
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[dispatchingPolicy]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[self.DISPATCHING_POLICY_SOME_TRANSPORTER]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[resourceRating]]></Name>
